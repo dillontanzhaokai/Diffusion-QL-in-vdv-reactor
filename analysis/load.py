@@ -9,7 +9,7 @@ Not an entry point: the fig_*.py scripts (and explore notebooks) import it.
     s  = load.per_seed(ep)     # one row per training seed: the episode measures averaged
     load.mean_ci(s, ["method", "dataset", "checkpoint", "sampler"], "cost")   # mean and 95 % CI over seeds
 
-MainTrajectoryLogs/ is made by ../collect_trajectory_logs.py and is never written to here.
+MainTrajectoryLogs/ is made by 05_collect_trajectory_logs.py and is never written to here.
 The first steps() call reads all 4,600 files (about 2 minutes) and keeps a copy in
 analysis/cache/steps.pkl; later calls read the copy in about a second. The copy is remade when
 the number of files in MainTrajectoryLogs/ changes, or with steps(refresh=True).
@@ -38,7 +38,7 @@ FIGURES = Path(__file__).resolve().parent / "figures"
 
 # ---- the project's definitions: keep these so new numbers match the reported ones ----
 COLD_EPISODES = (100_010, 100_011, 100_012, 100_013, 100_019)   # start at 332-366 K; the other 15 at 378-409 K
-VALLEY = (-0.220, 0.588)          # actions between the peaks where no setpoint can be held (summarise_tracking.py)
+VALLEY = (-0.220, 0.588)          # actions between the peaks where no setpoint can be held (04_summarise_tracking.py)
 STEPS_PER_SETPOINT = 40           # 2 h of 3-min steps; 3 setpoints per episode
 HELD_STEPS, HELD_BAND = 10, 0.02  # held = |C_B / setpoint - 1| <= 2 % over the whole last 30 min (10 steps)
 T_CRITICAL = 2.776                # Student t, 95 %, 4 degrees of freedom (5 training seeds)
@@ -47,11 +47,11 @@ JUMP_TOL_MMOL = 0.25              # jump = change in the slope of C_B above this
 JUMP_FROM_STEP = 21               # jumps counted from 1 h after each setpoint change (kink k uses C_B(k-2..k))
 HOT_BRANCHES = ("hot_low", "hot_high")
 # Action bands (7 Dec): Roy's branch limits (vdv_control.branch_limits, as computed in
-# summarise_tracking.py) with the valley cut out of cold_high and hot_low. The gaps (-0.532 to -0.492 and
+# 04_summarise_tracking.py) with the valley cut out of cold_high and hot_low. The gaps (-0.532 to -0.492 and
 # 0.790 to 0.830) are the two C_B peaks.
 ACTION_BANDS = {"cold_low": (-1.0, -0.532), "cold_high": (-0.492, VALLEY[0]), "valley": VALLEY,
                 "hot_low": (VALLEY[1], 0.790), "hot_high": (0.830, 1.0)}
-BAND_COLOURS = {"cold_low": "#2a78d6", "cold_high": "#eb6834", "valley": "#835de5",     # as summarise_tracking.py
+BAND_COLOURS = {"cold_low": "#2a78d6", "cold_high": "#eb6834", "valley": "#835de5",     # as 04_summarise_tracking.py
                 "hot_low": "#1baf7a", "hot_high": "#eba913"}
 D_LO, D_HI = 0.5, 60.0            # 1/h: the environment maps action a in [-1, 1] to D on a log scale (vdv_cstr_env.a_to_D)
 
@@ -105,7 +105,7 @@ TRAIN_FILE = re.compile(r"(ql|bc|nnbc|cql)_(r15|r0)_seed(\d+)_training_metrics\.
 def steps(refresh=False):
     """Every evaluation step of every run as one table (see the module docstring for the columns)."""
     files = sorted(f for f in LOGS.glob("*.csv") if STEP_FILE.fullmatch(f.name))
-    assert files, f"no step logs in {LOGS}: run collect_trajectory_logs.py first"
+    assert files, f"no step logs in {LOGS}: run 05_collect_trajectory_logs.py first"
     cache = CACHE / "steps.pkl"
     if cache.exists() and not refresh:
         df = pd.read_pickle(cache)
@@ -142,7 +142,7 @@ def training():
         part.insert(1, "dataset", dataset)
         part.insert(2, "train_seed", int(seed))
         parts.append(part)
-    assert parts, f"no training logs in {LOGS}: run collect_trajectory_logs.py first"
+    assert parts, f"no training logs in {LOGS}: run 05_collect_trajectory_logs.py first"
     return pd.concat(parts, ignore_index=True)
 
 
@@ -191,7 +191,7 @@ def tracking_measures(df):
     ss_offset_mmol      mean signed error over the same steps (mmol/L; + = above the setpoint)
     ss_jumps_pct        jumps in C_B, hot starts only (jumps_pct; NaN for cold starts)
     switches            times the action moves to a different branch; valley and near-peak ("none") steps
-                        skipped (the "switches" of summarise_tracking.py)
+                        skipped (the "switches" of 04_summarise_tracking.py)
     share_hot_pct       share of steps with the action on a hot branch (hot_low, hot_high), x 100
     Plus cost, held and share_valley from episodes()."""
     keys = RUN_KEYS + ["episode"]

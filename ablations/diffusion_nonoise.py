@@ -10,7 +10,7 @@ Here every step returns model_mean only. The starting point x_T is still random 
 unchanged), so actions stay random through x_T alone. The networks and their weights are exactly
 Wang's, so the checkpoints of the Phase C runs load unchanged; only how actions are drawn changes.
 
-Used at evaluation only (evaluate.py --sampler nonoise). If this agent were trained, the change would
+Used at evaluation only (03_evaluate.py --sampler nonoise). If this agent were trained, the change would
 also reach the policy's Q term (self.actor(state)) and the critic's target (self.ema_model(next_state)).
 """
 

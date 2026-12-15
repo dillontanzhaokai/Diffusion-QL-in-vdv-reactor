@@ -2,13 +2,13 @@
 Copy every evaluation step log (one file per episode) and every training log into one folder,
 for Dillon's own analysis.
 
-    python collect_trajectory_logs.py
+    python 05_collect_trajectory_logs.py
 
 Reads   results/vdv_track_4pi_<r15|r0>_<method>_seed<s>/eval_step<N>[_nonoise]_log.csv
-        (written by evaluate.py: 20 episodes x 120 steps in one file)
+        (written by 03_evaluate.py: 20 episodes x 120 steps in one file)
 Writes  MainTrajectoryLogs/<method>_<dataset>_seed<s>_ep<episode>_step<N>_<noise|nonoise>.csv
         e.g. ql_r15_seed0_ep100010_step50000_noise.csv
-Reads   results/vdv_track_4pi_<r15|r0>_<method>_seed<s>/metrics.csv   (training log, written by train.py)
+Reads   results/vdv_track_4pi_<r15|r0>_<method>_seed<s>/metrics.csv   (training log, written by 02_train.py)
 Writes  MainTrajectoryLogs/<method>_<dataset>_seed<s>_training_metrics.csv   (copied unchanged)
         One row per 5,000 training steps: losses (averaged over the 5,000 steps) and the critic's Q on
         a batch of dataset pairs (a snapshot; NaN for bc and nnbc, which have no critic).

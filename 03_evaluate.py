@@ -1,10 +1,10 @@
 """
 Test a trained policy on the reactor simulator.
 
-    python evaluate.py --run results/abc_steady_peak_ql_seed0
-    python evaluate.py --run results/abc_steady_peak_ql_seed0 --step 3000 --episodes 200
-    python evaluate.py --run results/vdv_track_4pi_r15_ql_seed0 --pick raw      (tracking, raw samples)
-    python evaluate.py --run results/vdv_track_4pi_r15_ql_seed0 --sampler nonoise
+    python 03_evaluate.py --run results/abc_steady_peak_ql_seed0
+    python 03_evaluate.py --run results/abc_steady_peak_ql_seed0 --step 3000 --episodes 200
+    python 03_evaluate.py --run results/vdv_track_4pi_r15_ql_seed0 --pick raw      (tracking, raw samples)
+    python 03_evaluate.py --run results/vdv_track_4pi_r15_ql_seed0 --sampler nonoise
         (ablation: the same networks, no noise at the denoising steps; ablations/diffusion_nonoise.py;
          files get _nonoise, so nothing of the normal evaluation is overwritten)
 
@@ -166,7 +166,7 @@ if steady:
 # Tracking: tracking metrics, which operating point the policy uses, and the critic check
 # ---------------------------------------------------------------------------------------------
 if tracking:
-    import vdv_control as C                      # Roy's file, one folder up (make_env put it on the path)
+    import vdv_control as C                      # Roy's file in reactor/ (make_env put it on the path)
 
     limits = {b: C.branch_limits(env.params, env.TK, b) for b in C.BRANCHES}
 

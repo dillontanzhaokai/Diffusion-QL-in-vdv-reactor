@@ -19,8 +19,8 @@ Settings that come from CORL's defaults: policy lr 3e-5, critic lr 3e-4, tau 0.0
 target entropy -action_dim, no entropy in the target, log_std clamped to [-20, 2] with a learnable
 multiplier (1) and offset (-1), 3 hidden layers.
 
-Same interface as Wang's agents in agents/, so train.py, common.train_agent, common.load_checkpoint
-and evaluate.py work unchanged: train(sampler, iterations, batch_size) returns lists of losses
+Same interface as Wang's agents in agents/, so 02_train.py, common.train_agent, common.load_checkpoint
+and 03_evaluate.py work unchanged: train(sampler, iterations, batch_size) returns lists of losses
 under bc_loss / ql_loss / critic_loss; sample_action(state) returns a numpy action; save_model
 writes actor_<step>.pth (and critic_<step>.pth); CQL has .critic (with q_min) and .critic_target.
 

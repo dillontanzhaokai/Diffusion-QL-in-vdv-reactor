@@ -11,9 +11,9 @@ Every training run of the main comparison, in two Kaggle sessions.
 What it does, in order:
  1. Checks that the two datasets came with the code (made once on the laptop and packed in the
     zip, so every session trains on the same files); stops if one is missing.
- 2. Runs train.py for each run of the session, one after another, with --seed.
+ 2. Runs 02_train.py for each run of the session, one after another, with --seed.
  3. Skips a run whose metrics.csv already reaches its last step, so a session that was cut short
-    can simply be started again. (A run cut short restarts from step 0: train.py cannot resume.)
+    can simply be started again. (A run cut short restarts from step 0: 02_train.py cannot resume.)
  4. Gives each run a time budget (minutes, by method). A run that reaches it is stopped; its
     checkpoints so far (every 5,000 steps) are kept. No new run starts once the session has used
     SESSION_HOURS, so the session ends before Kaggle's 12-hour limit.
@@ -78,13 +78,13 @@ def last_step(name, seed):
 
 
 def check_datasets():
-    """The datasets come with the code (made once by generate_vdv_dataset.py), so
+    """The datasets come with the code (made once by 01_generate_datasets.py), so
     every session trains on the same files. Stop if one is missing rather than regenerate it.
     Prints each file's content checksum, to compare with NOTES.md (26 Nov)."""
     for d in DATASETS:
         folder = common.ROOT / "datasets" / f"vdv_track_4pi_{d}"
         if not (folder / "transitions.npz").exists():
-            raise SystemExit(f"{folder / 'transitions.npz'} is missing: make it with generate_vdv_dataset.py")
+            raise SystemExit(f"{folder / 'transitions.npz'} is missing: make it with 01_generate_datasets.py")
         sha = json.loads((folder / "settings.json").read_text(encoding="utf-8"))["content_sha256"]
         print(f"dataset vdv_track_4pi_{d}: content sha256 {sha[:16]}...", flush=True)
 
@@ -121,7 +121,7 @@ def main():
         print(f"\n=== {name} seed {seed} (budget {budget:.0f} min, session time left {left_min:.0f} min) ===", flush=True)
         t0 = time.time()
         try:
-            code = subprocess.run([sys.executable, "-u", "train.py", "--config", f"configs/{name}.yaml",
+            code = subprocess.run([sys.executable, "-u", "02_train.py", "--config", f"configs/{name}.yaml",
                                    "--seed", str(seed)], cwd=common.ROOT, timeout=budget * 60).returncode
             status = "finished" if code == 0 else f"crashed (exit {code})"
         except subprocess.TimeoutExpired:

@@ -1,5 +1,5 @@
 """
-Shared helper functions used by every entry-point script (train.py, evaluate.py, ...).
+Shared helper functions used by every entry-point script (02_train.py, 03_evaluate.py, ...).
 
 Everything here is a plain function. The data flow is:
 
@@ -83,9 +83,9 @@ def make_env(env_config):
         module = importlib.import_module("envs.abc_cstr")
         return module.SeriesCSTREnv(**args), module
     if name == "vdv":
-        # Roy's environment file sits in the repo root; make sure Python can import it.
-        if str(ROOT) not in sys.path:
-            sys.path.insert(0, str(ROOT))
+        # Roy's reactor files live in reactor/; make sure Python can import them.
+        if str(ROOT / "reactor") not in sys.path:
+            sys.path.insert(0, str(ROOT / "reactor"))
         module = importlib.import_module("vdv_cstr_env")
         return module.VanDeVusseBimodalEnv(**args), module
     raise ValueError(f"env name must be 'abc_cstr' or 'vdv', got {name!r}")

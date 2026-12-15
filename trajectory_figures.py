@@ -1,5 +1,5 @@
 """
-Helper (not an entry point): trajectory figures, used by review_trajectories.py, so that every
+Helper (not an entry point): trajectory figures, used by 06_review_trajectories.py, so that every
 trajectory is drawn the same way.
 
 results/trajectories/ (flat; one pair of figures per method, dataset, checkpoint and episode):
@@ -31,13 +31,13 @@ import numpy as np
 
 import common
 
-sys.path.insert(0, str(common.ROOT))             # Roy's files are in the repo root
+sys.path.insert(0, str(common.ROOT / "reactor"))  # the reactor model files
 import vdv_control as C                          # noqa: E402
 
 COLD = (10, 11, 12, 13, 19)                      # cold-start episodes (index into the 20; seed = 100000 + index)
 COMPARE_EPISODES = (0, 10)                       # first hot and first cold start, fixed, not chosen by result
 QUANTITIES = ("C_B", "action", "T")              # the quantities of the comparison grids
-VALLEY = (-0.220, 0.588)                         # as printed by summarise_tracking.py
+VALLEY = (-0.220, 0.588)                         # as printed by 04_summarise_tracking.py
 YLIM = {"C_B": (0, 1.45), "action": (-1.05, 1.05), "T": (325, 425)}
 YLABEL = {"C_B": "C_B (mol/L)", "action": "scaled action", "T": "T (K)"}
 COLUMN = {"C_B": "next_C_B", "action": "action", "T": "next_T"}

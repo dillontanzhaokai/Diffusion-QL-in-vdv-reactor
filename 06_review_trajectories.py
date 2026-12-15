@@ -1,10 +1,10 @@
 """
 Phase D, stage D: do the evaluation results make physical sense?
 
-    python review_trajectories.py               (under 1 min)
-    python review_trajectories.py --replay      (also re-simulates every log; about 1.5 min more)
+    python 06_review_trajectories.py               (under 1 min)
+    python 06_review_trajectories.py --replay      (also re-simulates every log; about 1.5 min more)
 
-Run after evaluate.py and summarise_tracking.py. Reads their step logs only; no policy is run.
+Run after 03_evaluate.py and 04_summarise_tracking.py. Reads their step logs only; no policy is run.
 
 1. Physical checks (the script stops if one fails), on the 40 runs and the 7 references:
      same start states and setpoints in every log; each row's next state = the next row's state;
@@ -46,7 +46,7 @@ import numpy as np
 import common
 import trajectory_figures as TF
 
-sys.path.insert(0, str(common.ROOT))             # Roy's files are in the repo root
+sys.path.insert(0, str(common.ROOT / "reactor"))  # the reactor model files
 import vdv_control as C                          # noqa: E402
 import vdv_cstr_env as E                         # noqa: E402
 
@@ -54,7 +54,7 @@ GROUPS = ("vdv_track_4pi_r15", "vdv_track_4pi_r0")
 METHODS = {"ql": "Diffusion-QL", "cql": "CQL", "bc": "diffusion BC", "nnbc": "NN BC"}
 REFERENCES = {"pi_hot_low": "PI hot_low", "pi_hot_high": "PI hot_high", "pi_cold_low": "PI cold_low", "pi_cold_high": "PI cold_high"}
 COLD = [10, 11, 12, 13, 19]                      # cold-start episodes (seeds 100010-13, 100019); the other 15 start hot
-VALLEY = (-0.220, 0.588)                         # as printed by summarise_tracking.py
+VALLEY = (-0.220, 0.588)                         # as printed by 04_summarise_tracking.py
 ENDINGS = ("held", "steady error", "moving", "hopping", "valley")
 N_SEG, HOUR, HALF = 40, 20, 10                   # steps per setpoint, in 1 h, in 30 min
 T_HOT = 385                                      # K: between the cold (341-371 K) and hot (396-408 K) operating points

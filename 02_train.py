@@ -1,8 +1,8 @@
 """
 Train Diffusion-QL (or diffusion behaviour cloning) on a fixed offline dataset.
 
-    python train.py --config configs/vdv_track_4pi_r15_ql.yaml
-    python train.py --config configs/vdv_track_4pi_r15_ql.yaml --seed 1      (same config, another seed)
+    python 02_train.py --config configs/vdv_track_4pi_r15_ql.yaml
+    python 02_train.py --config configs/vdv_track_4pi_r15_ql.yaml --seed 1      (same config, another seed)
 
 Reads the config, loads the dataset it names, trains, and writes everything to
 results/<name>_seed<seed>/ : a copy of the config, metrics.csv and the network checkpoints.

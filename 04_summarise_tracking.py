@@ -1,11 +1,11 @@
 """
 Tables and figures comparing the trained tracking policies with the reference controllers.
 
-    python summarise_tracking.py            (both datasets: r15 and r0)
+    python 04_summarise_tracking.py            (both datasets: r15 and r0)
 
-Run after evaluate.py. Everything is measured from step logs (one row per step: state, action,
+Run after 03_evaluate.py. Everything is measured from step logs (one row per step: state, action,
 reward, next state), so every policy and every reference goes through the same calculation:
-    policies     results/<group>_<method>_seed<s>/eval_step50000_log.csv   (written by evaluate.py)
+    policies     results/<group>_<method>_seed<s>/eval_step50000_log.csv   (written by 03_evaluate.py)
     references   results/tracking_references/<name>_log.csv                (computed here once, then reused)
         PI             Roy's four PI controllers, one per branch, no action noise
         PI unclamped   the same four PI controllers without their branch limits (action anywhere in [-1, 1])
@@ -24,7 +24,7 @@ Measures (averaged over the 20 episodes of a run):
     valley_last_hour share of valley steps in the last hour of each setpoint (2 h each): mostly
                      excludes transients, so it shows where the policy stays
     switches         times per episode the action moves to a different branch; valley and near-peak
-                     steps are skipped. (evaluate.py's branch_switches splits the valley between
+                     steps are skipped. (03_evaluate.py's branch_switches splits the valley between
                      cold_high and hot_low at its bottom, so a small wobble there counts as a switch.)
 Valley = between the two peaks, steady C_B more than 2 % below the lowest setpoint (2 % is the
 "settled" band): no setpoint can be held there.
@@ -48,14 +48,14 @@ from scipy.optimize import brentq
 
 import common
 
-sys.path.insert(0, str(common.ROOT))             # Roy's files are in the repo root
+sys.path.insert(0, str(common.ROOT / "reactor"))  # the reactor model files
 import vdv_control as C                          # noqa: E402
 import vdv_cstr_env as E                         # noqa: E402
 
 GROUPS = ("vdv_track_4pi_r15", "vdv_track_4pi_r0")
 METHODS = {"ql": "Diffusion-QL", "cql": "CQL", "bc": "diffusion BC", "nnbc": "NN BC"}
 N_RUN_SEEDS, T_CRITICAL = 5, 2.776               # Student t, 95 %, 4 degrees of freedom
-SEEDS = [100_000 + e for e in range(20)]         # the evaluation episodes of evaluate.py
+SEEDS = [100_000 + e for e in range(20)]         # the evaluation episodes of 03_evaluate.py
 COLD_SEEDS = (100_010, 100_011, 100_012, 100_013, 100_019)    # start at 332-366 K; the other 15 at 378-409 K
 REGIONS = ("cold_low", "cold_high", "valley", "hot_low", "hot_high", "near_peak")
 results = common.ROOT / "results"
@@ -102,7 +102,7 @@ def read_log(path):
 
 
 def run_reference(policy, reset_policy=None):
-    """Run a controller on the 20 episodes; returns log rows with the same columns as evaluate.py's."""
+    """Run a controller on the 20 episodes; returns log rows with the same columns as 03_evaluate.py's."""
     rows = []
     for seed in SEEDS:
         obs, _ = env.reset(seed=seed)
@@ -199,7 +199,7 @@ runs, table = {}, {}
 for g in GROUPS:
     for m in METHODS:
         runs[g, m] = [measure(read_log(results / f"{g}_{m}_seed{s}" / "eval_step50000_log.csv")) for s in range(N_RUN_SEEDS)]
-        for s in range(N_RUN_SEEDS):             # the log must give the scores evaluate.py reported
+        for s in range(N_RUN_SEEDS):             # the log must give the scores 03_evaluate.py reported
             j = json.loads((results / f"{g}_{m}_seed{s}" / "eval_step50000.json").read_text(encoding="utf-8"))
             assert abs(runs[g, m][s]["cost"] + j["mean_reward_per_step"]) < 1e-5
             assert abs(runs[g, m][s]["IAE"] - j["IAE"]) < 1e-4 and abs(runs[g, m][s]["settled"] - j["settled"]) < 1e-9

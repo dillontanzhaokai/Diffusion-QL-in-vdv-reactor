@@ -7,7 +7,7 @@ Measures (e = next_C_B - setpoint in mol/L, the same error the reward uses; dt =
     score         normalised score, 100 x (R - R_low) / (R_high - R_low) (the D4RL convention). R = the
                   episode's mean reward per step (the return / 120: the factor cancels in the ratio);
                   R_high = the best PI controller, R_low = the uniform random policy
-                  (results/tracking_references/random_log.csv, made by summarise_tracking.py), each the mean
+                  (results/tracking_references/random_log.csv, made by 04_summarise_tracking.py), each the mean
                   over the same 20 evaluation episodes. 0 = random, 100 = best PI; above 100 beats the PI.
     iae           integral absolute error, sum |e| dt (mol h/L); the same as load.tracking_measures' iae
     ise           integral squared error, sum e^2 dt (mol^2 h/L^2). With reward = -(e / 0.1)^2 over 120 steps,

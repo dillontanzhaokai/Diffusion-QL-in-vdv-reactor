@@ -1,12 +1,12 @@
 """
 Offline-RL dataset generator for the Van de Vusse reactor: closed-loop setpoint-tracking data
 =============================================================================================
-    python generate_vdv_dataset.py dataset_configs/vdv_track_tied_4pi.yaml
-    python generate_vdv_dataset.py dataset_configs/*.yaml            (the whole suite)
+    python 01_generate_datasets.py dataset_configs/vdv_track_4pi_r0.yaml
+    python 01_generate_datasets.py dataset_configs/vdv_track_4pi_r15.yaml
 
 Runs "behaviour policies" (simulated plant operators) on VanDeVusseBimodalEnv in dynamic mode and
 logs one row per 3-min step. Episodes run to their time limit (timeout=True on the last row,
-terminal never). The output is read unchanged by train.py, via common.load_dataset():
+terminal never). The output is read unchanged by 02_train.py, via common.load_dataset():
 
     datasets/<name>/transitions.npz                the transitions
     datasets/<name>/settings.json                  everything needed to reproduce the file, plus
@@ -53,11 +53,13 @@ from pathlib import Path
 import numpy as np
 import yaml
 
-import vdv_cstr_env as E
-import vdv_control as C
-import vdv_model as M
-
 ROOT = Path(__file__).resolve().parent
+sys.path.insert(0, str(ROOT / "reactor"))       # the reactor model files live in reactor/
+
+import vdv_cstr_env as E                        # noqa: E402
+import vdv_control as C                         # noqa: E402
+import vdv_model as M                           # noqa: E402
+
 DEFAULT_OUT = ROOT / "datasets"
 GENERATOR_VERSION = 1
 
@@ -98,7 +100,7 @@ def git_info():
         return subprocess.run(["git", "-C", str(ROOT), *args], capture_output=True, text=True).stdout.strip()
     try:
         commit = run("rev-parse", "HEAD") or None
-        dirty = bool(run("status", "--porcelain", "--", "vdv_model.py", "vdv_cstr_env.py", "vdv_control.py", Path(__file__).name))
+        dirty = bool(run("status", "--porcelain", "--", "reactor/vdv_model.py", "reactor/vdv_cstr_env.py", "reactor/vdv_control.py", Path(__file__).name))
     except OSError:
         commit, dirty = None, None
     return {"commit": commit, "model_or_env_uncommitted_changes": dirty}
@@ -285,7 +287,7 @@ def save_dynamic(config, arrays, summary, env_settings, out_root):
     settings = {
         "name": config["name"], "generator": Path(__file__).name, "generator_version": GENERATOR_VERSION,
         "created_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-        # The block evaluate.py reads to recreate the same environment.
+        # The block 03_evaluate.py reads to recreate the same environment.
         "env": {"name": "vdv", **env_arguments_dynamic(config)},
         "config": config, "env_settings": env_settings, "git": git_info(),
         "versions": {"python": platform.python_version(), "numpy": np.__version__,
