@@ -1,0 +1,20 @@
+name: vdv_track_4pi_r0_bc
+seed: 4
+dataset: datasets/vdv_track_4pi_r0/transitions.npz
+algo: bc
+reward_scale: 1.0
+agent:
+  discount: 0.99
+  tau: 0.005
+  eta: 2.5
+  T: 20
+  beta_schedule: vp
+  lr: 0.0003
+  max_q_backup: false
+  grad_norm: 0.0
+  lr_decay: false
+train:
+  total_steps: 50000
+  log_every: 5000
+  batch_size: 256
+  save_checkpoints: true

@@ -1,0 +1,18 @@
+# Tracking (setpoints 0.93-1.06, 6 h episodes): NN (Gaussian) BC on vdv_track_4pi_r0 (4 PI + 0 % random).
+#   python ../generate_vdv_dataset.py ../dataset_configs/vdv_track_4pi_r0.yaml      (once)
+#   python train.py --config configs/vdv_track_4pi_r0_nnbc.yaml --seed <0-4>
+name: vdv_track_4pi_r0_nnbc
+seed: 0
+dataset: datasets/vdv_track_4pi_r0/transitions.npz
+algo: nn_bc
+reward_scale: 1.0
+
+agent:
+  lr: 0.0003             # same as diffusion BC
+  # one tanh-Gaussian per state; evaluation uses tanh(mean) (baselines/gaussian.py)
+
+train:
+  total_steps: 50000
+  log_every: 5000        # also the checkpoint interval
+  batch_size: 256
+  save_checkpoints: true

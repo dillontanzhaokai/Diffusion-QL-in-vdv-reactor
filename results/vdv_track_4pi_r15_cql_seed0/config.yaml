@@ -1,0 +1,18 @@
+name: vdv_track_4pi_r15_cql
+seed: 0
+dataset: datasets/vdv_track_4pi_r15/transitions.npz
+algo: cql
+reward_scale: 1.0
+agent:
+  discount: 0.99
+  tau: 0.005
+  policy_lr: 0.0003
+  critic_lr: 0.0003
+  cql_alpha: 10.0
+  cql_n_actions: 10
+  cql_temp: 1.0
+train:
+  total_steps: 50000
+  log_every: 5000
+  batch_size: 256
+  save_checkpoints: true

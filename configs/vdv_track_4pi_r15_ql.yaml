@@ -1,0 +1,25 @@
+# Tracking (setpoints 0.93-1.06, 6 h episodes): Diffusion-QL on vdv_track_4pi_r15 (4 PI + 15 % random (APRBS)).
+#   python ../generate_vdv_dataset.py ../dataset_configs/vdv_track_4pi_r15.yaml      (once)
+#   python train.py --config configs/vdv_track_4pi_r15_ql.yaml --seed <0-4>
+name: vdv_track_4pi_r15_ql
+seed: 0
+dataset: datasets/vdv_track_4pi_r15/transitions.npz
+algo: ql
+reward_scale: 1.0
+
+agent:
+  discount: 0.99         # per 3-min step; Roy's recommended value
+  tau: 0.005
+  eta: 2.5               # project default (NOTES.md, 17 Nov)
+  T: 20                  # diffusion steps N
+  beta_schedule: vp
+  lr: 0.0003
+  max_q_backup: false
+  grad_norm: 10.0        # clips critic spikes, rarely touches the actor (Dillon approved; NOTES.md)
+  lr_decay: false
+
+train:
+  total_steps: 50000
+  log_every: 5000        # also the checkpoint interval
+  batch_size: 256
+  save_checkpoints: true

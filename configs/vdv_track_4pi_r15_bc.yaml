@@ -1,0 +1,25 @@
+# Tracking (setpoints 0.93-1.06, 6 h episodes): diffusion BC (no critic) on vdv_track_4pi_r15 (4 PI + 15 % random (APRBS)).
+#   python ../generate_vdv_dataset.py ../dataset_configs/vdv_track_4pi_r15.yaml      (once)
+#   python train.py --config configs/vdv_track_4pi_r15_bc.yaml --seed <0-4>
+name: vdv_track_4pi_r15_bc
+seed: 0
+dataset: datasets/vdv_track_4pi_r15/transitions.npz
+algo: bc
+reward_scale: 1.0
+
+agent:
+  discount: 0.99         # not used by BC; kept equal to the Diffusion-QL config
+  tau: 0.005             # not used by BC
+  eta: 2.5               # not used by BC
+  T: 20                  # diffusion steps N
+  beta_schedule: vp
+  lr: 0.0003
+  max_q_backup: false    # not used by BC
+  grad_norm: 0.0         # not used by BC (the reference BC agent never clips)
+  lr_decay: false        # not used by BC
+
+train:
+  total_steps: 50000
+  log_every: 5000        # also the checkpoint interval
+  batch_size: 256
+  save_checkpoints: true

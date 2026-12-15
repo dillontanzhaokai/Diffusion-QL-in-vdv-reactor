@@ -1,0 +1,11 @@
+# 4 PI controllers (one per operating point) + 15 % APRBS random rows. Pair: vdv_track_4pi_r0 (0 % random).
+name: vdv_track_4pi_r15
+seed: 0
+n_episodes: 400            # 400 x 120 steps (6 h) = 48,000 rows
+env: {mode: dynamic, task: tracking, x0: transient, n_steps: 120, setpoint_hold: 2.0, setpoint_range: [0.93, 1.06]}   # range agreed by Dillon and Roy
+behaviours:
+  - {name: cold_low_pi,  share: 0.2125, kind: pi, branch: cold_low, noise_std: 0.02}
+  - {name: cold_high_pi, share: 0.2125, kind: pi, branch: cold_high, noise_std: 0.02}
+  - {name: hot_low_pi,   share: 0.2125, kind: pi, branch: hot_low, noise_std: 0.02}
+  - {name: hot_high_pi,  share: 0.2125, kind: pi, branch: hot_high, noise_std: 0.02}
+  - {name: aprbs,        share: 0.15,   kind: aprbs, max_hold: 10}

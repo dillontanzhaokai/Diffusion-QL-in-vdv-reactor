@@ -1,0 +1,12 @@
+name: vdv_track_4pi_r0_nnbc
+seed: 0
+dataset: datasets/vdv_track_4pi_r0/transitions.npz
+algo: nn_bc
+reward_scale: 1.0
+agent:
+  lr: 0.0003
+train:
+  total_steps: 50000
+  log_every: 5000
+  batch_size: 256
+  save_checkpoints: true

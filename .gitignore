@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Virtual environment (rebuild with `uv sync`)
+.venv/
+
+# Editors
+.vscode/
+.idea/
+*.code-workspace
+
+# Datasets: rebuilt in about a minute by generate_vdv_dataset.py
+datasets/
+
+# Model checkpoints (large): not in the repo
+results/**/*.pth
+
+# Figures under results/ are remade by the scripts
+results/**/*.png
+results/trajectories/
+results/trajectory_comparisons/
+
+# Per-episode copies of the step logs: rebuilt by collect_trajectory_logs.py
+MainTrajectoryLogs/
+
+# Analysis outputs: figures and the cached table are remade by the scripts
+analysis/figures/
+analysis/cache/
+
+*.zip

@@ -1,0 +1,24 @@
+# Tracking (setpoints 0.93-1.06, 6 h episodes): continuous CQL on vdv_track_4pi_r0 (4 PI + 0 % random).
+# CORL's cql.py defaults, fixed in advance, no sweep, EXCEPT policy_lr (Dillon, 25 Nov; NOTES.md).
+#   python ../generate_vdv_dataset.py ../dataset_configs/vdv_track_4pi_r0.yaml      (once)
+#   python train.py --config configs/vdv_track_4pi_r0_cql.yaml --seed <0-4>
+name: vdv_track_4pi_r0_cql
+seed: 0
+dataset: datasets/vdv_track_4pi_r0/transitions.npz
+algo: cql
+reward_scale: 1.0
+
+agent:
+  discount: 0.99
+  tau: 0.005
+  policy_lr: 0.0003      # CORL: 3e-5 for 1,000,000 steps; 3e-4 here for our 50,000 (same as other policies)
+  critic_lr: 0.0003
+  cql_alpha: 10.0        # conservatism weight (CORL default; its locomotion configs also use 10)
+  cql_n_actions: 10
+  cql_temp: 1.0
+
+train:
+  total_steps: 50000
+  log_every: 5000        # also the checkpoint interval
+  batch_size: 256
+  save_checkpoints: true

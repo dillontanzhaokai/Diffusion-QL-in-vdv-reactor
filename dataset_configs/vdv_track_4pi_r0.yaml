@@ -1,0 +1,14 @@
+# DYNAMIC, MAIN TRACKING TEST. Setpoint changes every 2 h (0.93-1.06 mol/L); four well-tuned PI
+# controllers, one per operating point, equally often. The two hot operating points are both easy
+# and almost equally good (two good modes at the same state); the two cool ones are slow, with a
+# strong inverse response. MSE behaviour cloning averages the four; Diffusion-QL should keep the
+# hot modes and favour them.
+name: vdv_track_4pi_r0
+seed: 0
+n_episodes: 400                   # x 120 steps (6 h) = 48,000 rows: same size as vdv_track_4pi_r15, so random share is the only difference
+env: {mode: dynamic, task: tracking, x0: transient, n_steps: 120, setpoint_hold: 2.0, setpoint_range: [0.93, 1.06]}   # range agreed by Dillon and Roy
+behaviours:
+  - {name: cold_low_pi,  share: 0.25, kind: pi, branch: cold_low, noise_std: 0.02}
+  - {name: cold_high_pi, share: 0.25, kind: pi, branch: cold_high, noise_std: 0.02}
+  - {name: hot_low_pi,   share: 0.25, kind: pi, branch: hot_low, noise_std: 0.02}
+  - {name: hot_high_pi,  share: 0.25, kind: pi, branch: hot_high, noise_std: 0.02}
